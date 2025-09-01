@@ -17,6 +17,9 @@ export default defineConfig({
             formVariants: true,
         }),
     ],
+    ssr: {
+        noExternal: [/@syncfusion/]
+    },
     esbuild: {
         jsx: 'automatic',
     },

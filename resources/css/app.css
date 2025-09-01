@@ -1,11 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
-@import "../node_modules/@syncfusion/ej2-base/styles/material.css";
-@import "../node_modules/@syncfusion/ej2-react-buttons/styles/material.css";
-@import "../node_modules/@syncfusion/ej2-react-grids/styles/material.css";
-@import "../node_modules/@syncfusion/ej2-react-navigations/styles/material.css";
-@import "../node_modules/@syncfusion/ej2-react-splitbuttons/styles/material.css";
-@import "../node_modules/@syncfusion/ej2-react-dropdowns/styles/material.css";
+@import "../../node_modules/@syncfusion/ej2-base/styles/material.css";
+@import "../../node_modules/@syncfusion/ej2-react-buttons/styles/material.css";
+@import "../../node_modules/@syncfusion/ej2-react-grids/styles/material.css";
+@import "../../node_modules/@syncfusion/ej2-react-navigations/styles/material.css";
+@import "../../node_modules/@syncfusion/ej2-react-splitbuttons/styles/material.css";
+@import "../../node_modules/@syncfusion/ej2-react-dropdowns/styles/material.css";
 @import 'tailwindcss';
 
 @plugin 'tailwindcss-animate';
@@ -133,14 +133,26 @@
   --color-chart-5: #b93815; /* red */
 
   /* Sidebar */
-  --color-sidebar: #141627; /* tutorial dark-200 */
-  --color-sidebar-foreground: #eaecf0; /* gray-200 */
+  /* --color-sidebar:  #b93815;
+  --color-sidebar-foreground: #eaecf0;
   --color-sidebar-primary: #175cd3;
   --color-sidebar-primary-foreground: #ffffff;
   --color-sidebar-accent: #c11574;
   --color-sidebar-accent-foreground: #ffffff;
-  --color-sidebar-border: #2e2c48; /* dark-400 */
-  --color-sidebar-ring: #256ff1;
+  --color-sidebar-border: #2e2c48;
+  --color-sidebar-ring: #256ff1; */
+
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+
 
   /* =============================
      Shadows
@@ -154,6 +166,35 @@
   --shadow-300: 0px 2px 30px 0px rgba(0, 0, 0, 0.05);
   --shadow-400: 0px 2px 6px 0px rgba(13, 10, 44, 0.08);
   --shadow-500: 0px 12px 16px -4px rgba(16, 24, 40, 0.1);
+
+
+    --color-dark-100: #1f1f36;
+    --color-dark-200: #141627;
+    --color-dark-300: #101828;
+    --color-dark-400: #2e2c48;
+    --color-gray-100: #7f7e83;
+    --color-gray-200: #eaecf0;
+    --color-gray-500: #667085;
+    --color-gray-700: #344054;
+    --color-primary-50: #e9f3fb;
+    --color-primary-100: #256ff1;
+    --color-primary-500: #175cd3;
+    --color-light-100: #ecf2ef;
+    --color-light-200: #f9fbfc;
+    --color-light-300: #f2f4f7;
+    --color-light-400: #ebeeed;
+    --color-light-500: #e3f1ff;
+    --color-success-50: #ecfdf3;
+    --color-success-500: #12b76a;
+    --color-success-700: #027a48;
+    --color-pink-50: #f7edf6;
+    --color-pink-500: #c11574;
+    --color-navy-50: #f0f9ff;
+    --color-navy-500: #026aa2;
+    --color-red-500: #b93815;
+    --color-red-50: #fff4ed;
+    --color-red-100: #ff543d;
+
 
   /* =============================
      Background Images (tutorial extras)
@@ -260,7 +301,7 @@
   }
 
   .stats-card {
-    @apply p-6 flex flex-col gap-6 bg-white shadow-400 rounded-20 text-dark-100;
+    @apply p-6 flex flex-col gap-6 bg-white shadow-400 rounded-[20px] text-dark-100;
 
     .content {
       @apply flex flex-row md:flex-col-reverse xl:flex-row xl:items-center gap-3 justify-between;

@@ -4,6 +4,7 @@ import { type ReactNode } from 'react';
 
 interface AppLayoutProps {
     children: ReactNode;
+    title: string,
     breadcrumbs?: BreadcrumbItem[];
 }
 
