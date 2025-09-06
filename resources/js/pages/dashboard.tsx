@@ -1,3 +1,4 @@
+import ErrorButton from '@/components/ErrorButton';
 import StatsCard from '@/components/StatsCard';
 import TripCard from '@/components/TripCard';
 import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
@@ -21,8 +22,9 @@ const  {totalUsers, usersJoined, totalTrips, tripsCreated, userRole} = dashboard
 export default function Dashboard() {
     const { auth } = usePage<SharedData>().props;
 
+
     return (
-        <AppLayout breadcrumbs={breadcrumbs} title={`Welcome ${auth.user.name.split(' ')[0]} 👋`}>
+        <AppLayout breadcrumbs={breadcrumbs} title={`Welcome ${auth.user.name.split(' ')[0]} 👋`} description='Track activity and popular destinations in real time'>
             <Head title="Dashboard" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <section className="flex flex-col gap-6">

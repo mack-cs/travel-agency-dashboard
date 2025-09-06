@@ -3,7 +3,7 @@ import { Link, usePage } from '@inertiajs/react';
 import { ChipDirective, ChipListComponent, ChipsDirective } from '@syncfusion/ej2-react-buttons';
 function TripCard({ id, name, location, imageUrl, tags, price }) {
     const { url, component, props } = usePage();
-    console.log(props, '=>>>>>>');
+    // console.log(props, '=>>>>>>');
     return (
         <Link href={`/trips/${id}`} className='trip-card'>
             <img src={imageUrl} alt={name} />

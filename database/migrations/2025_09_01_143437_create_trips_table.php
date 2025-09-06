@@ -14,10 +14,10 @@ return new class extends Migration
     {
         Schema::create('trips', function (Blueprint $table) {
             $table->id();
-            $table->string('detail');
-            $table->string('image_urls');
+            $table->json('trip_detail');
+            $table->json('image_urls');
             $table->string('payment_link')->nullable();
-            $table->foreignIdFor(User::class,'userId');
+            $table->foreignIdFor(User::class);
             $table->timestamps();
         });
     }

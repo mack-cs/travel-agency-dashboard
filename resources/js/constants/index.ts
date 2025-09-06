@@ -188,7 +188,7 @@ export  const allTrips = [{
         tripsCreated: { currentMonth: 150, lastMonth: 230 },
         userRole: { total: 62, currentMonth: 25, lastMonth: 15 },
     };
-export const users = [
+export const allUsers = [
     {
       id: 1,
       name: "John Doe",

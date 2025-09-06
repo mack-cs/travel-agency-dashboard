@@ -4,7 +4,10 @@ import { type ReactNode } from 'react';
 
 interface AppLayoutProps {
     children: ReactNode;
-    title: string,
+    title?: string;
+    description?: string;
+    ctaText?: string;
+    ctaUrl?: string;
     breadcrumbs?: BreadcrumbItem[];
 }
 
