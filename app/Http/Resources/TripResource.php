@@ -15,10 +15,14 @@ class TripResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->id,
             'tripDetail' => $this->trip_detail,
-            'imageUrls' => $this->imageUrls,
+            'imageUrls' => $this->image_urls,
             'paymentLink' => $this->payment_link,
-            'userId' => $this->user_id
+            'progress' => $this->progress,
+            'userId' => $this->user_id,
+            'createdAt' => $this->created_at,
+            'updatedAt' => $this->updated_at
         ];
     }
 }

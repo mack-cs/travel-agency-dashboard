@@ -200,3 +200,7 @@ declare interface TripFormData {
   duration: number;
   groupType: string;
 }
+
+// declare interface Trip  {
+
+// }

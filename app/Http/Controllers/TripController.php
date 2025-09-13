@@ -3,11 +3,12 @@
 namespace App\Http\Controllers;
 
 use Exception;
-use App\Services\TripService;
 use App\Models\Trip;
-use App\Services\CountryService;
 use Inertia\Inertia;
+use App\Enums\TripProgress;
 use Illuminate\Http\Request;
+use App\Services\TripService;
+use App\Services\CountryService;
 use Gemini\Laravel\Facades\Gemini;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Http;
@@ -21,7 +22,7 @@ class TripController extends Controller
      */
     public function index()
     {
-        return Inertia::render('trips');
+        return Inertia::render('trips/trips');
     }
 
     /**
@@ -29,8 +30,8 @@ class TripController extends Controller
      */
     public function create(CountryService $countryService)
     {
-        $countries = $countryService->fetchAll();
-        return Inertia::render('create-trip', [
+        $countries = $countryService->getCountries();
+        return Inertia::render('trips/create-trip', [
             'countries' => $countries,
         ]);
     }
@@ -70,9 +71,13 @@ class TripController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Trip $trip)
     {
-        //
+        return Inertia::render('trips/trip', [
+            'trip' => $trip,
+            'listen' => in_array($trip->progress, [TripProgress::Pending, TripProgress::Processing]),
+            'progress' => $trip->progress,
+        ]);
     }
 
     /**

@@ -20,7 +20,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 const  {totalUsers, usersJoined, totalTrips, tripsCreated, userRole} = dashboardStats;
 export default function Dashboard() {
-    const { auth } = usePage<SharedData>().props;
+    const { auth} = usePage<SharedData>().props;
 
 
     return (

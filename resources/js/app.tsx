@@ -7,6 +7,11 @@ import { createRoot } from 'react-dom/client';
 import { initializeTheme } from './hooks/use-appearance';
 import { registerLicense } from '@syncfusion/ej2-base';
 import * as Sentry from "@sentry/react";
+import { configureEcho } from '@laravel/echo-react';
+
+configureEcho({
+    broadcaster: 'reverb',
+});
 registerLicense(import.meta.env.VITE_SYNCFUSION_LICENSE_KEY);
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 

@@ -23,4 +23,16 @@ class CountryService {
 
         return $countries;
     }
+
+    public function getCountries(): Collection{
+        $path = storage_path('data/countries.json');
+
+        if(!file_exists($path)){
+            abort(404, "Data file not found");
+        }
+
+        $jsonData = file_get_contents($path);
+        $countries = json_decode($jsonData, true);
+        return collect($countries);
+    }
 }

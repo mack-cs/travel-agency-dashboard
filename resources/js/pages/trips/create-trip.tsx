@@ -3,8 +3,8 @@ import { world_map } from '@/constants/world_map';
 import AppLayout from '@/layouts/app-layout';
 import { cn, formatKey } from '@/lib/utils';
 import { trips } from '@/routes';
-import { BreadcrumbItem, Country, TripFormData } from '@/types';
-import { Head, usePage } from '@inertiajs/react';
+import { BreadcrumbItem, Country, CreateTripResponse, TripFormData } from '@/types';
+import { Head, router, usePage } from '@inertiajs/react';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
 import { ComboBoxComponent } from '@syncfusion/ej2-react-dropdowns';
 import { LayerDirective, LayersDirective, MapsComponent } from '@syncfusion/ej2-react-maps';
@@ -22,6 +22,8 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 function CreateTrip({ countries }: { countries: Country[] }) {
     const {auth} = usePage().props;
+
+    console.log("Current Token", auth?.token)
     const [formData, setFormData] = useState<TripFormData>({
         country: countries[0]?.name || '',
         travelStyle: '',
@@ -30,7 +32,6 @@ function CreateTrip({ countries }: { countries: Country[] }) {
         duration: 0,
         groupType: '',
     });
-
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -43,14 +44,43 @@ function CreateTrip({ countries }: { countries: Country[] }) {
         }
 
         if(formData.duration < 1 || formData.duration > 10){
-            setError('Duration must be between 1 and 10 days');
+            setError('Duration must be between 199 and 10 days');
             setLoading(false)
             return;
         }
         try {
-            console.log('Loged user', auth.user)
-            console.log('formData',formData)
+            const response = await fetch('http://dashboard.test/api/v1/trips',{
+                method: 'POST',
+                headers: {'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'Authorization': `Bearer ${auth?.token}`
+                },
+                body: JSON.stringify({
+                    country: formData.country,
+                    travelStyle: formData.travelStyle,
+                    interests: formData.interest,
+                    budget: formData.budget,
+                    groupType: formData.groupType,
+                    userId: auth?.user?.id,
+                    numberOfDays: formData.duration
+                })
+            });
+            if(!response.ok) {
+                const errorData = await response.json();
+                setError(errorData['error'] || errorData['message'] ||'Failed to create trip');
+                return;
+            }
+            const result = await response.json();
+            router.visit(`/trips/${result.tripId}`, {
+                method: 'get',
+                // data: {
+                //     message: result.message,
+                //     progress: result.progress,
+                //     listen: true
+                // }
+            })
         } catch(e){
+            // setError( 'Failed to create trip' + );
             console.error('Error generating trip', e);
         } finally {
             setLoading(false)

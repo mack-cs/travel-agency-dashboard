@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -33,6 +34,19 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        $user  = $request->user();
+
+        // Delete old tokens for security
+        $user->tokens()->delete();
+
+        // Generate new role-based token
+        $token = $user->generateRoleToken();
+
+        // Flash the token into the session so it can be accessed in Inertia share
+        Log::info("Plain Token", ["token" => $token]);
+        $request->session()->put('api_token', $token);
+
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 
@@ -41,6 +55,11 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        $user = $request->user();
+        if($user) {
+            // delete all tokens for the user
+            $user->tokens()->delete();
+        }
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

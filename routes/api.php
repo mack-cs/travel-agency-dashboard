@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\TripController;
+use App\Http\Controllers\Api\V1\TripApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -12,4 +12,9 @@ Route::get('/user', function (Request $request) {
 Route::get('/', function(){
     return response()->json(['message'=>'MCS Api - Travel Agency']);
 });
-Route::get('/create-trip',[TripController::class, 'store'])->name('api.create-trip');
+
+// apV1
+Route::group(['prefix' => 'v1','namespace' => 'App\Http\Controllers\Api\V1', 'middleware' => 'auth:sanctum'], function(){
+    Route::apiResource('trips',TripApiController::class);
+
+});
