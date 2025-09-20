@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Trip extends Model
 {
     use BroadcastsEvents;
-    protected $fillable = ['trip_detail','image_urls','payment_link','user_id','progress'];
+    protected $fillable = ['trip_detail','image_urls','payment_link','user_id','progress','active', 'featured'];
 
     public function user():BelongsTo {
         return $this->belongsTo(User::class);

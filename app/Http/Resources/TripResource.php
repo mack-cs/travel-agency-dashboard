@@ -21,6 +21,8 @@ class TripResource extends JsonResource
             'paymentLink' => $this->payment_link,
             'progress' => $this->progress,
             'userId' => $this->user_id,
+            'active' => $this->active,
+            'featured' => $this->featured,
             'createdAt' => $this->created_at,
             'updatedAt' => $this->updated_at
         ];

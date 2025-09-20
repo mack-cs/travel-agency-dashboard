@@ -1,10 +1,12 @@
 import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
+import { Switch } from '@/components/ui/switch';
 import AppLayout from '@/layouts/app-layout';
 import { cn, formatDate } from '@/lib/utils';
 import { users } from '@/routes';
 import { UserData, type BreadcrumbItem } from '@/types';
-import { Head } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 import {ColumnsDirective, ColumnDirective,GridComponent} from '@syncfusion/ej2-react-grids';
+import { toast } from 'sonner';
 
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -15,7 +17,10 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function Users({allUsers}) {
-    console.log('All users', allUsers)
+    const {auth} = usePage().props;
+    const isCurrentUserAdmin = auth?.user?.status === 'admin';
+    const currentUser = auth?.user;
+
     return (
         <AppLayout breadcrumbs={breadcrumbs} title='Manage Users' description="Filter, sort, and access detailed user profiles">
             <Head title="Users" />
@@ -35,6 +40,20 @@ export default function Users({allUsers}) {
                                 <div className={cn('size-1.5 rounded-full', status === 'user'? 'bg-success-500':'bg-gray-500')}/>
                                 <h3 className={cn('font-inter text-xs font-medium', status === 'user'? 'text-success-700':'text-gray-500')}>{status}</h3>
                             </article>
+                        )}/>
+                          <ColumnDirective field='Change Type' headerText='Change Type' width="110" textAlign='Left' template={({status, id, name}: UserData) => (
+                            <Switch checked={status == 'admin'} disabled={!isCurrentUserAdmin || Number(currentUser.id) === Number(id)} onCheckedChange={(value) => {
+                                if (!isCurrentUserAdmin) return;
+                                router.patch(`/users/${id}`, {status: value ? 'admin':'user'}, {
+                                    preserveScroll: true,
+                                    onError: (errors) => {
+                                        toast.error(errors.error)
+                                    },
+                                    onSuccess:(page) => {
+                                        toast.success('Status updated successfully');
+                                    }
+                                })
+                            }}/>
                         )}/>
                     </ColumnsDirective>
 

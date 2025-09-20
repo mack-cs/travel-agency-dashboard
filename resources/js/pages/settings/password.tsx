@@ -25,7 +25,7 @@ export default function Password() {
     const currentPasswordInput = useRef<HTMLInputElement>(null);
 
     return (
-        <AppLayout breadcrumbs={breadcrumbs}>
+        <AppLayout breadcrumbs={breadcrumbs} title="Settings" description="Manage your profile and account settings">
             <Head title="Password settings" />
 
             <SettingsLayout>

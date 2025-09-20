@@ -6,14 +6,16 @@ use Exception;
 use App\Models\Trip;
 use Inertia\Inertia;
 use App\Enums\TripProgress;
+use App\Http\Resources\TripResource;
 use Illuminate\Http\Request;
 use App\Services\TripService;
 use App\Services\CountryService;
 use Gemini\Laravel\Facades\Gemini;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
-
+use Illuminate\Validation\ValidationException;
 
 class TripController extends Controller
 {
@@ -22,7 +24,9 @@ class TripController extends Controller
      */
     public function index()
     {
-        return Inertia::render('trips/trips');
+        $allTrips = Trip::where('progress', '=', 'ready')->paginate(8);
+        Log::info('Trips', ['trips' => $allTrips->items()]);
+        return Inertia::render('trips/trips',['trips' => TripResource::collection($allTrips)]);
     }
 
     /**
@@ -31,6 +35,7 @@ class TripController extends Controller
     public function create(CountryService $countryService)
     {
         $countries = $countryService->getCountries();
+
         return Inertia::render('trips/create-trip', [
             'countries' => $countries,
         ]);
@@ -91,16 +96,36 @@ class TripController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Trip $trip)
     {
-        //
+        // $this->authorize('update', $trip);
+        Log::info('Trip update reached');
+        try{
+            $this->authorize('update', $trip);
+
+        } catch (AuthorizationException $e){
+            throw ValidationException::withMessages([
+                'error' => 'You are not authorized to perform this action.'
+            ]);
+        }
+        $data = $request->only(['active', 'featured']);
+        Log::info('Trip update reached', ['data' => $data]);
+        $trip->update($data);
+        return back()->with('success','Trip updated successfully.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Trip $trip)
     {
-        //
+        try{
+            $this->authorize('delete', $trip);
+        }catch(AuthorizationException $e){
+            throw ValidationException::withMessages(['error','You are not authorized to perform this action.']);
+        }
+        Log::info('Deleting now----',['Error'=>'Deleted']);
+        $trip->delete();
+        return redirect()->route('trips')->with('success', 'Trip successfully deleted');
     }
 }

@@ -22,6 +22,7 @@ class UserResource extends JsonResource
             "imageUrl" => $this->img_url ? $this->img_url:"/assets/images/david.webp",
             "joinedAt" => $this->created_at->format('Y-m-d'),
             "status" => $this->status,
+            "tripsCount" => $this->trips_count
         ];
     }
 }

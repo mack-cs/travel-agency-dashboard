@@ -3,12 +3,13 @@ import { world_map } from '@/constants/world_map';
 import AppLayout from '@/layouts/app-layout';
 import { cn, formatKey } from '@/lib/utils';
 import { trips } from '@/routes';
-import { BreadcrumbItem, Country, CreateTripResponse, TripFormData } from '@/types';
+import { BreadcrumbItem, Country, TripFormData } from '@/types';
 import { Head, router, usePage } from '@inertiajs/react';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
 import { ComboBoxComponent } from '@syncfusion/ej2-react-dropdowns';
 import { LayerDirective, LayersDirective, MapsComponent } from '@syncfusion/ej2-react-maps';
 import React, { useState } from 'react';
+import { toast } from 'sonner';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -44,7 +45,7 @@ function CreateTrip({ countries }: { countries: Country[] }) {
         }
 
         if(formData.duration < 1 || formData.duration > 10){
-            setError('Duration must be between 199 and 10 days');
+            setError('Duration must be between 1 and 10 days');
             setLoading(false)
             return;
         }
@@ -68,6 +69,7 @@ function CreateTrip({ countries }: { countries: Country[] }) {
             if(!response.ok) {
                 const errorData = await response.json();
                 setError(errorData['error'] || errorData['message'] ||'Failed to create trip');
+                toast(errorData['error'] || errorData['message'] ||'Failed to create trip');
                 return;
             }
             const result = await response.json();
@@ -81,6 +83,7 @@ function CreateTrip({ countries }: { countries: Country[] }) {
             })
         } catch(e){
             // setError( 'Failed to create trip' + );
+            toast('Error generating trip');
             console.error('Error generating trip', e);
         } finally {
             setLoading(false)
@@ -201,7 +204,7 @@ function CreateTrip({ countries }: { countries: Country[] }) {
                             <footer className="w-full px-6">
                                 <ButtonComponent type="submit" className="button-class !h-12 !w-full" disabled={loading}>
                                     <img
-                                        src={`/assets/icons/${loading ? 'loader.svg' : 'magic-star.svg'}`}
+                                        src={`/assets/icons/${loading ? 'loader.svg' : 'magic-star.svg'}`} alt='Loading'
                                         className={cn('size-5', { 'animate-spin': loading })}
                                     />
                                     <span className="p-16-semibold text-white">{loading ? 'Generating ...' : 'Generate Trip'}</span>

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\UserStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -47,15 +48,16 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'status' => UserStatus::class
         ];
     }
 
     public function generateRoleToken()
-    {   $role = $this->status ?? 'user';
-        $abilities = $this->status === "admin"
+    {   $role = $this->status ?? UserStatus::User;
+        $abilities = $this->status === UserStatus::Admin
         ? ['create', 'update', 'delete']
         : ['read','create'];
-        return $this->createToken("{$role}-token", $abilities)->plainTextToken;
+        return $this->createToken("{$role->value}-token", $abilities)->plainTextToken;
     }
 
     public function trips(): HasMany {
